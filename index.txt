@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday Gauri!</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink-vivid: #ff1493;
+            --blue-vivid: #00d2ff;
+            --card-bg: rgba(15, 8, 28, 0.82);
+            --gold-accent: #ffd700;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #080311;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dynamic Background Layer */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            transition: background 1.5s ease-in-out, opacity 1.5s ease-in-out;
+            z-index: -2;
+            filter: blur(60px);
+        }
+
+        .bg-screen1 {
+            background: radial-gradient(circle at 30% 30%, #4a154b 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, #11052c 0%, transparent 60%);
+            opacity: 0.8;
+        }
+
+        .bg-screen2 {
+            background: radial-gradient(circle at 20% 20%, #ff007f 0%, transparent 40%),
+                        radial-gradient(circle at 80% 80%, #7928ca 0%, transparent 45%),
+                        radial-gradient(circle at 50% 50%, #ff1493 0%, transparent 50%);
+            opacity: 0.9;
+        }
+
+        .bg-screen3 {
+            background: radial-gradient(circle at 20% 30%, #00d2ff 0%, transparent 45%),
+                        radial-gradient(circle at 80% 70%, #3a7bd5 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, #000c40 0%, transparent 60%);
+            opacity: 0.9;
+        }
+
+        .bg-gift {
+            background: radial-gradient(circle at 50% 30%, #7928ca 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, #ff007f 0%, transparent 50%);
+            opacity: 0.95;
+        }
+
+        /* Fullscreen Vivid Video Background */
+        #heartVideoBg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -3;
+            display: none;
+            opacity: 1;
+            filter: brightness(1.15) contrast(1.05);
+            transition: opacity 1s ease;
+        }
+
+        /* Sparkles Canvas */
+        #sparkleCanvas, #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #sparkleCanvas { z-index: -1; }
+        #confettiCanvas { z-index: 99; }
+
+        /* Audio Floating Controller */
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .screen {
+            display: none;
+            width: 90%;
+            max-width: 580px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 32px 24px;
+            background: var(--card-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .screen::-webkit-scrollbar { width: 5px; }
+        .screen::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 10px; }
+
+        .screen.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .screen.dramatic-exit {
+            animation: dramaticReveal 1.2s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+        }
+
+        @keyframes dramaticReveal {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); filter: brightness(1.8); }
+            100% { transform: scale(0.8); opacity: 0; }
+        }
+
+        .lock-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .pass-input {
+            width: 80%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 1.2rem;
+            text-align: center;
+            letter-spacing: 4px;
+            outline: none;
+            margin: 20px 0;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, #ff007f, #ff1493);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.4);
+            transition: all 0.3s ease;
+            margin: 6px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 6px;
+        }
+
+        .btn-main:hover, .btn-secondary:hover { transform: translateY(-2px) scale(1.03); }
+
+        .note-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #f3e8ff;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .heart-wrapper {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 25px auto;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .big-heart {
+            font-size: 110px;
+            line-height: 140px;
+            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 0 25px rgba(255, 20, 147, 0.8));
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff007f, #00d2ff);
+            transition: width 0.25s ease;
+        }
+
+        .bold-heading {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            line-height: 1.25;
+            background: linear-gradient(180deg, #ffffff 20%, #ff7bb0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .bold-body {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #ffffff;
+        }
+
+        /* SVG Black Cat Styles */
+        .cat-container {
+            width: 160px;
+            height: 160px;
+            margin: 10px auto;
+            position: relative;
+        }
+
+        .cat-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Crying Tear Animation */
+        @keyframes tearDrop {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            80% { transform: translateY(60px) scale(0.8); opacity: 0.8; }
+            100% { transform: translateY(80px) scale(0.2); opacity: 0; }
+        }
+        .tear {
+            animation: tearDrop 1.2s infinite ease-in;
+            transform-origin: center;
+        }
+
+        /* 3 Cats Grid */
+        .cats-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .cat-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .cat-card:hover {
+            background: rgba(255, 0, 127, 0.25);
+            border-color: var(--pink-vivid);
+            transform: translateY(-5px);
+        }
+
+        /* Gift Content Details Box */
+        .gift-box-details {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed var(--pink-vivid);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: left;
+            margin: 15px 0;
+        }
+
+        .gift-title {
+            color: var(--gold-accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .spotify-link {
+            display: inline-block;
+            background: #1DB954;
+            color: black;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+
+        .badge-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-accent), #ffaa00);
+            color: #000;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 6px 16px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient bg-screen1" id="bgGradient"></div>
+    <video id="heartVideoBg" playsinline loop>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+    
+    <canvas id="sparkleCanvas"></canvas>
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Audio Files -->
+    <audio id="bgMusic1" loop><source src="song1.mp3" type="audio/mpeg"></audio>
+    <audio id="bgMusic2" loop><source src="song2.mp3" type="audio/mpeg"></audio>
+
+    <div class="audio-control" onclick="toggleAudio()">
+        <span id="audioIcon">🎵</span>
+        <span id="audioText" style="font-size:0.85rem; font-weight:600;">Music</span>
+    </div>
+
+    <!-- 1. PASSCODE SCREEN -->
+    <div class="screen active" id="screen1">
+        <h1 class="lock-title">SECRET ACCESS</h1>
+        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">Enter passcode to unlock Gauri's surprise</p>
+        <input type="password" id="passInput" class="pass-input" placeholder="••••••••" maxlength="8">
+        <br>
+        <button class="btn-main" onclick="checkPassword()">Unlock ✨</button>
+        <p style="color: #ff4d4d; font-size: 0.85rem; margin-top: 10px; display: none;" id="errorMsg">Incorrect Passcode. Try again!</p>
+    </div>
+
+    <!-- 2. LETTER SCREEN -->
+    <div class="screen" id="screen2">
+        <div class="note-text">
+            <strong>Hello Gauri! ✨</strong><br><br>
+            I know you have a busy day ahead, but I’d love for you to spend a few minutes reading this.<br><br>
+            I truly believe God sent you as a gift into my life—a priceless gift I will value and cherish till the end of my days. Even if we can't meet anytime soon, distance never changes how strong our connection is. You deserve the world, and I promise to always give you the best of everything.<br><br>
+            Every compliment I give you is 100% genuine. I know you’ve been through tough times, but I immensely admire your resilience, strength, and pure soul. You are never a burden—you are a gem, a pure beautiful soul brought into this world in 2008.<br><br>
+            No matter the situation or weather, I’ll always be here for you. You're one of the best friends I could ever ask for! 🌸
+        </div>
+        <button class="btn-main" onclick="goToScreen3()">Next ✨</button>
+    </div>
+
+    <!-- 3. NEW ARC UNLOCKED SCREEN -->
+    <div class="screen" id="screen3">
+        <div class="badge-tag">New Arc Unlocked</div>
+        <div class="note-text" style="font-size: 1.25rem; text-align: center;">
+            Welcome to 18, Dino girl!! 🎂✨ You've officially entered adulthood and unlocked a brand new arc of your life. No matter how many years pass, how fast the world moves, or how old we get—I’ll be right here with you, always.
+        </div>
+        <button class="btn-main" onclick="goToHeartScreen()">Continue ❤️</button>
+    </div>
+
+    <!-- 4. INTERACTIVE HEART SCREEN -->
+    <div class="screen" id="screenHeart">
+        <h2 style="font-family:'Cinzel'; font-size: 1.8rem;">Tap the Heart!</h2>
+        <p style="color: rgba(255,255,255,0.7); margin-top:5px;">Fill up the heart meter to reveal the video</p>
+
+        <div class="heart-wrapper" onclick="tapHeart()">
+            <div class="big-heart" id="bigHeart">💖</div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="tapCountText" style="margin-top: 12px; font-weight:600; color: #ff1493;">0%</p>
+        <p id="waitNotice" style="margin-top: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.6); display:none;">Enjoying the moment... unlocking shortly ✨</p>
+    </div>
+
+    <!-- 5. SCREEN 4 (FINAL REVEAL & SPECIAL GIFT PROMPT) -->
+    <div class="screen" id="screen4">
+        <h1 class="bold-heading">Happy 18th Birthday Gauri!!!</h1>
+        <div class="bold-body" style="margin-bottom: 25px;">
+            Enjoy your day to the fullest .......You are, were, and will always be a pleasant surprise. 🖤
+        </div>
+        <button class="btn-main" onclick="goToGiftAcceptance()">Click for Special Virtual Gift 🎁</button>
+    </div>
+
+    <!-- 6. GIFT ACCEPTANCE PROMPT (CUTE BLACK CAT WITH GIFT) -->
+    <div class="screen" id="screenGiftAccept">
+        <h2 style="font-family:'Cinzel'; font-size: 1.6rem; margin-bottom: 10px;">I have a gift for you...</h2>
+        <p style="color: rgba(255,255,255,0.8); margin-bottom: 15px;">Do you accept it? 🥺</p>
+        
+        <div class="cat-container">
+            <!-- Cute Minimalist Black Cat SVG holding a Gift -->
+            <svg class="cat-svg" viewBox="0 0 200 200">
+                <!-- Cat Body & Ears -->
+                <path d="M 60,60 L 40,15 L 80,45 Z" fill="#111" />
+                <path d="M 140,60 L 160,15 L 120,45 Z" fill="#111" />
+                <ellipse cx="100" cy="80" rx="50" ry="40" fill="#111" />
+                <ellipse cx="100" cy="140" rx="45" ry="50" fill="#111" />
+                <!-- Eyes -->
+                <ellipse cx="80" cy="75" rx="7" ry="10" fill="#ffd700" />
+                <ellipse cx="120" cy="75" rx="7" ry="10" fill="#ffd700" />
+                <ellipse cx="80" cy="75" rx="3" ry="8" fill="#000" />
+                <ellipse cx="120" cy="75" rx="3" ry="8" fill="#000" />
+                <!-- Gift Box in Paws -->
+                <rect x="75" y="125" width="50" height="40" rx="5" fill="#ff007f" />
+                <rect x="96" y="125" width="8" height="40" fill="#ffd700" />
+                <rect x="75" y="141" width="50" height="8" fill="#ffd700" />
+                <path d="M 90,120 Q 100,110 100,125 Q 100,110 110,120" stroke="#ffd700" stroke-width="4" fill="none" />
+            </svg>
+        </div>
+
+        <div style="margin-top: 15px;">
+            <button class="btn-main" onclick="goToThreeCats()">Yes!!! 💖</button>
+            <button class="btn-secondary" onclick="goToCryingCat()">No 😢</button>
+        </div>
+    </div>
+
+    <!-- 7. CRYING CAT SCREEN (IF NO IS CLICKED) -->
+    <div class="screen" id="screenCryingCat">
+        <h2 style="font-family:'Cinzel'; font-size: 1.5rem; color: #ff4d4d; margin-bottom: 10px;">Oh no... 💔</h2>
+        <p style="color: rgba(255,255,255,0.8); margin-bottom: 15px;">The little cat is heartbroken...</p>
+        
+        <div class="cat-container">
+            <!-- Crying Black Cat SVG -->
+            <svg class="cat-svg" viewBox="0 0 200 200">
+                <!-- Ears down -->
+                <path d="M 60,65 L 30,35 L 75,55 Z" fill="#111" />
+                <path d="M 140,65 L 170,35 L 125,55 Z" fill="#111" />
+                <ellipse cx="100" cy="85" rx="50" ry="38" fill="#111" />
+                <path d="M 55,120 Q 100,160 145,120 Q 100,190 55,120 Z" fill="#111" />
+                <!-- Sad Closed Eyes -->
+                <path d="M 70,80 Q 80,90 90,80" stroke="#fff" stroke-width="3" fill="none" />
+                <path d="M 110,80 Q 120,90 130,80" stroke="#fff" stroke-width="3" fill="none" />
+                <!-- Animated Flying Tears -->
+                <circle class="tear" cx="72" cy="88" r="4" fill="#00d2ff" style="animation-delay: 0s;" />
+                <circle class="tear" cx="128" cy="88" r="4" fill="#00d2ff" style="animation-delay: 0.4s;" />
+                <ellipse cx="100" cy="175" rx="35" ry="4" fill="rgba(0,210,255,0.4)" />
+            </svg>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button class="btn-main" onclick="goToGiftAcceptance()">Wait, I changed my mind! 🥺</button>
+        </div>
+    </div>
+
+    <!-- 8. 3 BLACK CATS GIFT SELECTION -->
+    <div class="screen" id="screenThreeCats">
+        <h2 style="font-family:'Cinzel'; font-size: 1.6rem; margin-bottom: 5px;">Choose Your Gift! 🎁</h2>
+        <p style="color: rgba(255,255,255,0.7); font-size:0.9rem;">Pick one of the cute black cats below:</p>
+
+        <div class="cats-grid">
+            <div class="cat-card" onclick="selectGift(1)">
+                <svg class="cat-svg" viewBox="0 0 200 200">
+                    <ellipse cx="100" cy="90" rx="45" ry="35" fill="#111" />
+                    <circle cx="80" cy="85" r="5" fill="#ffd700" />
+                    <circle cx="120" cy="85" r="5" fill="#ffd700" />
+                    <rect x="75" y="130" width="50" height="40" rx="5" fill="#ff007f" />
+                    <rect x="96" y="130" width="8" height="40" fill="#ffd700" />
+                </svg>
+                <p style="font-size:0.85rem; font-weight:700; margin-top:5px;">Gift #1</p>
+            </div>
+
+            <div class="cat-card" onclick="selectGift(2)">
+                <svg class="cat-svg" viewBox="0 0 200 200">
+                    <ellipse cx="100" cy="90" rx="45" ry="35" fill="#111" />
+                    <circle cx="80" cy="85" r="5" fill="#00d2ff" />
+                    <circle cx="120" cy="85" r="5" fill="#00d2ff" />
+                    <rect x="75" y="130" width="50" height="40" rx="5" fill="#7928ca" />
+                    <rect x="96" y="130" width="8" height="40" fill="#ffd700" />
+                </svg>
+                <p style="font-size:0.85rem; font-weight:700; margin-top:5px;">Gift #2</p>
+            </div>
+
+            <div class="cat-card" onclick="selectGift(3)">
+                <svg class="cat-svg" viewBox="0 0 200 200">
+                    <ellipse cx="100" cy="90" rx="45" ry="35" fill="#111" />
+                    <circle cx="80" cy="85" r="5" fill="#ff1493" />
+                    <circle cx="120" cy="85" r="5" fill="#ff1493" />
+                    <rect x="75" y="130" width="50" height="40" rx="5" fill="#00d2ff" />
+                    <rect x="96" y="130" width="8" height="40" fill="#ffd700" />
+                </svg>
+                <p style="font-size:0.85rem; font-weight:700; margin-top:5px;">Gift #3</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. GIFT DETAILS REVEAL SCREEN -->
+    <div class="screen" id="screenGiftDetail">
+        <h2 style="font-family:'Cinzel'; font-size: 1.5rem;" id="giftDetailHeader">You Unlocked!</h2>
+        
+        <div class="gift-box-details" id="giftDetailContent">
+            <!-- Dynamic Gift Content Injected Here -->
+        </div>
+
+        <div>
+            <button class="btn-secondary" onclick="goToThreeCats()">Choose Another Gift 🔄</button>
+            <button class="btn-main" onclick="claimFinalGift()">Take This Gift! 🎉</button>
+        </div>
+    </div>
+
+    <!-- 10. FINAL THANK YOU SCREEN -->
+    <div class="screen" id="screenFinalThankYou">
+        <div class="badge-tag">Gift Claimed! ✨</div>
+        <h1 class="bold-heading" style="font-size: 2rem;">Thank you for accepting my gift!</h1>
+        <div class="bold-body" style="font-size: 1.25rem; margin: 20px 0;">
+            Enjoy your birthday to the absolute fullest! You deserve all the happiness in the world. 🖤🎂
+        </div>
+    </div>
+
+    <script>
+        const music1 = document.getElementById('bgMusic1');
+        const music2 = document.getElementById('bgMusic2');
+        const videoBg = document.getElementById('heartVideoBg');
+        let currentAudio = music1;
+        let isPlaying = false;
+        let heartFilled = false;
+        let videoEnded = false;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                if (document.getElementById('screenHeart').classList.contains('active')) {
+                    videoBg.muted = true;
+                } else {
+                    currentAudio.pause();
+                }
+                document.getElementById('audioIcon').innerText = "🔇";
+                isPlaying = false;
+            } else {
+                if (document.getElementById('screenHeart').classList.contains('active')) {
+                    videoBg.muted = false;
+                    videoBg.play();
+                } else {
+                    currentAudio.play();
+                }
+                document.getElementById('audioIcon').innerText = "🎵";
+                isPlaying = true;
+            }
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passInput').value;
+            if (input === '02092008') {
+                document.getElementById('screen1').classList.remove('active');
+                document.getElementById('screen2').classList.add('active');
+                document.getElementById('bgGradient').className = 'bg-gradient bg-screen2';
+                music1.play().then(() => { isPlaying = true; }).catch(() => {});
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+            }
+        }
+
+        function goToScreen3() {
+            document.getElementById('screen2').classList.remove('active');
+            document.getElementById('screen3').classList.add('active');
+            document.getElementById('bgGradient').className = 'bg-gradient bg-screen3';
+        }
+
+        function goToHeartScreen() {
+            document.getElementById('screen3').classList.remove('active');
+            document.getElementById('screenHeart').classList.add('active');
+            
+            music1.pause();
+            videoBg.style.display = 'block';
+            videoBg.currentTime = 0;
+            videoBg.muted = false;
+            videoBg.play().then(() => { isPlaying = true; }).catch(() => {});
+
+            videoBg.onended = function() {
+                videoEnded = true;
+                checkReadyForFinalReveal();
+            };
+        }
+
+        let taps = 0;
+        const maxTaps = 5;
+        function tapHeart() {
+            if (heartFilled) return;
+
+            taps++;
+            const percent = Math.min(100, Math.round((taps / maxTaps) * 100));
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('tapCountText').innerText = percent + '%';
+
+            const heart = document.getElementById('bigHeart');
+            heart.style.transform = 'scale(1.4) rotate(' + (taps % 2 === 0 ? '10deg' : '-10deg') + ')';
+            setTimeout(() => { heart.style.transform = 'scale(1) rotate(0deg)'; }, 150);
+
+            if (taps >= maxTaps) {
+                heartFilled = true;
+                document.getElementById('waitNotice').style.display = 'block';
+                checkReadyForFinalReveal();
+            }
+        }
+
+        function checkReadyForFinalReveal() {
+            if (heartFilled && videoEnded) {
+                const heartScreen = document.getElementById('screenHeart');
+                heartScreen.classList.add('dramatic-exit');
+
+                setTimeout(() => {
+                    heartScreen.classList.remove('active', 'dramatic-exit');
+                    videoBg.style.opacity = '0';
+                    setTimeout(() => { videoBg.style.display = 'none'; }, 1000);
+
+                    document.getElementById('screen4').classList.add('active');
+                    document.getElementById('bgGradient').className = 'bg-gradient bg-gift';
+                    
+                    currentAudio = music2;
+                    music2.play().then(() => { isPlaying = true; }).catch(() => {});
+                }, 1000);
+            }
+        }
+
+        /* Virtual Gift Flow Functions */
+        function goToGiftAcceptance() {
+            document.getElementById('screen4').classList.remove('active');
+            document.getElementById('screenCryingCat').classList.remove('active');
+            document.getElementById('screenGiftAccept').classList.add('active');
+        }
+
+        function goToCryingCat() {
+            document.getElementById('screenGiftAccept').classList.remove('active');
+            document.getElementById('screenCryingCat').classList.add('active');
+        }
+
+        function goToThreeCats() {
+            document.getElementById('screenGiftAccept').classList.remove('active');
+            document.getElementById('screenGiftDetail').classList.remove('active');
+            document.getElementById('screenThreeCats').classList.add('active');
+        }
+
+        function selectGift(num) {
+            document.getElementById('screenThreeCats').classList.remove('active');
+            const detailContent = document.getElementById('giftDetailContent');
+
+            if (num === 1) {
+                detailContent.innerHTML = `
+                    <div class="gift-title">🎁 Gift #1: Ultimate Hype & Sunshine Bundle</div>
+                    <p style="margin-bottom: 12px; font-size: 0.95rem; line-height: 1.6;">
+                        <strong>• Daily Compliment Pass:</strong> Unlocks 7 straight days of customized good morning & goodnight messages, plus at least 3 genuine compliments daily.
+                    </p>
+                    <p style="font-size: 0.95rem; line-height: 1.6;">
+                        <strong>• Personal Hype-Man Pass:</strong> Whenever you have an exam, interview, or a tough day, I am appointed as your dedicated hype manager for the next 24 hours!
+                    </p>
+                `;
+            } else if (num === 2) {
+                detailContent.innerHTML = `
+                    <div class="gift-title">🎁 Gift #2: VIP Bond & Immunity Pass</div>
+                    <p style="margin-bottom: 12px; font-size: 0.95rem; line-height: 1.6;">
+                        <strong>• Infinite Loyalty Pass:</strong> A permanent pass guaranteeing that no matter what, our friendship never decreases and no other person will ever replace the place you hold in my mind and heart.
+                    </p>
+                    <p style="font-size: 0.95rem; line-height: 1.6;">
+                        <strong>• The Victory Pass:</strong> Win any argument instantly, no matter how losing your side is! <em>(Usable twice)</em>.
+                    </p>
+                `;
+            } else if (num === 3) {
+                detailContent.innerHTML = `
+                    <div class="gift-title">🎁 Gift #3: Comfort & Vibes Bundle</div>
+                    <p style="margin-bottom: 10px; font-size: 0.95rem; line-height: 1.6;">
+                        <strong>• Custom Music Playlist:</strong> Handpicked tracks curated just for you.
+                    </p>
+                    <p style="margin-bottom: 10px; font-size: 0.95rem; line-height: 1.6;">
+                        <strong>• A Real Bouquet & Coffee Treat:</strong> Guaranteed real-world flowers & coffee on me!
+                    </p>
+                    <a href="https://open.spotify.com/playlist/31E9DYBWNyAFx8IgYIYJJp?si=uSnjGhiIRdyyuZG21XSzZQ" target="_blank" class="spotify-link">
+                        🎧 Open Spotify Playlist
+                    </a>
+                `;
+            }
+
+            document.getElementById('screenGiftDetail').classList.add('active');
+        }
+
+        function claimFinalGift() {
+            document.getElementById('screenGiftDetail').classList.remove('active');
+            document.getElementById('screenFinalThankYou').classList.add('active');
+            triggerConfetti();
+        }
+
+        /* Sparkles Engine */
+        const canvas = document.getElementById('sparkleCanvas');
+        const ctx = canvas.getContext('2d');
+        let sparkles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Sparkle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.8 + 0.5;
+                this.alpha = Math.random();
+                this.speed = Math.random() * 0.4 + 0.2;
+            }
+            update() {
+                this.y -= this.speed;
+                this.alpha += (Math.random() - 0.5) * 0.05;
+                if (this.y < 0 || this.alpha <= 0) {
+                    this.reset();
+                    this.y = canvas.height;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, Math.min(1, this.alpha));
+                ctx.fillStyle = "#ffffff";
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) sparkles.push(new Sparkle());
+
+        function animateSparkles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            sparkles.forEach(s => { s.update(); s.draw(); });
+            requestAnimationFrame(animateSparkles);
+        }
+        animateSparkles();
+
+        /* Confetti Engine for Final Screen */
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confetti = [];
+
+        function triggerConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            for (let i = 0; i < 120; i++) {
+                confetti.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                    color: ['#ff007f', '#00d2ff', '#ffd700', '#ffffff'][Math.floor(Math.random() * 4)],
+                    size: Math.random() * 8 + 4,
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confetti.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(p.x, p.y, p.size, p.size);
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+    </script>
+</body>
+</html>
